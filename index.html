@@ -2518,7 +2518,7 @@ function receiveLetter(){
   track('letter/open');
   const code=h.slice(2);let v=vault.find(x=>x.code===code);
   if(!v){const b=makeBlade(d.name,d.p,0,'');const id=vaultAdd(b,'letter',null);v=vault.find(x=>x.id===id);v.code=code;saveVault()}
-  setMode('free');freeFoe='v:'+v.id;goTab('arena');applyFoe().then(()=>setBanner('果たし状が届いた！','go',`「${d.name}」の剣に挑め`));
+  setMode('free');freeFoe='v:'+v.id;goTab('arena');applyFoe().then(()=>setBanner('果たし状が届いた！','go',`「${esc(d.name)}」の剣に挑め`));
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   return true;
 }
